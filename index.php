@@ -1,6 +1,7 @@
 <?php
-include '../config/conexao.php';
-include '../controllers/FilmeController.php';
+require_once 'config/config.php';
+include 'config/conexao.php';
+include CONTROLLER_PATH.'/FilmeController.php';
 //include '../views/layouts/header.php';
 
 $controller = new FilmeController($conexao);
@@ -12,13 +13,13 @@ if (isset($_GET['action'])) {
 
     switch ($action) {
         case 'adicionar':
-            include '../views/filmes/adicionar.php';
+            include VIEW_PATH.'/filmes/adicionar.html';
             break;
 
         case 'editar':
             if ($id) {
                 $filme = $controller->buscar($id);
-                include '../views/filmes/editar.php';
+                include VIEW_PATH.'/filmes/editar.php';
             }
             break;
 
@@ -32,11 +33,15 @@ if (isset($_GET['action'])) {
 
         default:
             $filmes = $controller->listar();
-            include '../views/filmes/home.php';
+            include VIEW_PATH.'/filmes/home.php';
             break;
     }
 } else {
     $filmes = $controller->listar();
-    include '../views/filmes/home.php';
+    include VIEW_PATH.'/filmes/home.php';
+}
+
+if (isset($_GET['mensagem'])) {
+    echo '<script>alert(mensagem);</script>';
 }
 //include '../views/layouts/footer.php';

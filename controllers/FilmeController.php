@@ -1,6 +1,6 @@
 <?php
-include '../config/conexao.php';
-include '../models/FilmeModel.php';
+include ROOT_PATH . '/config/conexao.php';
+include MODEL_PATH . '/FilmeModel.php';
 
 class FilmeController {
     private $filmeModel;
@@ -14,7 +14,11 @@ class FilmeController {
     }
 
     public function adicionar($nome, $ano, $nota, $genero) {
-        return $this->filmeModel->adicionarFilme($nome, $ano, $nota, $genero);
+        if($this->filmeModel->adicionarFilme($nome, $ano, $nota, $genero))
+            header("Location: ../index.php?mensagem=Filme adicionado com sucesso!");
+        else{
+            header("Location: ../index.php?mensagem=Erro ao adicionar Filme!");
+            }
     }
 
     public function editar($id, $nome, $ano, $nota, $genero) {
